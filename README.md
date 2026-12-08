@@ -32,7 +32,7 @@ I'm Viruna, a computing student and developer exploring the intersection of soft
 
 ### 03 / SELECTED ENGINEERING WORK
 
-<sub>Original project concept illustrations are labeled; they are not screenshots or proof of completed deployments.</sub>
+<sub>Original concept illustrations; not screenshots or proof of deployments. Public project links have not been verified.</sub>
 
 <table width="100%">
   <tr>
@@ -40,21 +40,19 @@ I'm Viruna, a computing student and developer exploring the intersection of soft
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="assets/projects/modules/portfolio.dark.svg">
         <source media="(prefers-color-scheme: light)" srcset="assets/projects/modules/portfolio.light.svg">
-        <img alt="Concept artwork for VIRUNA/ Portfolio, not a project screenshot." src="assets/projects/modules/portfolio.dark.svg" width="380">
+        <img alt="Concept illustration of an editorial portfolio interface, layered case-study panels and an orbital horizon. Not a project screenshot." src="assets/projects/modules/portfolio.dark.svg" width="640">
       </picture><br>
       <strong>VIRUNA/ Portfolio</strong><br>
-      An interactive personal portfolio combining creative frontend engineering, motion design, project presentation and content management.<br>
-      <sub>CONCEPT ART · NO PUBLIC PROJECT LINK</sub>
+      An interactive personal portfolio combining creative frontend engineering, motion design, project presentation and content management.
     </td>
     <td width="50%" valign="top">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="assets/projects/modules/landslide.dark.svg">
         <source media="(prefers-color-scheme: light)" srcset="assets/projects/modules/landslide.light.svg">
-        <img alt="Concept artwork for environmental sensing and landslide risk signals, not a deployment screenshot." src="assets/projects/modules/landslide.dark.svg" width="380">
+        <img alt="Concept illustration of layered terrain, a solar-powered sensor station and environmental signal paths. Not a deployment screenshot." src="assets/projects/modules/landslide.dark.svg" width="640">
       </picture><br>
       <strong>IoT Landslide Early Warning System</strong><br>
-      A sensor-based engineering project exploring environmental monitoring, real-time risk estimation and community alert systems.<br>
-      <sub>CONCEPT ART · NO PUBLIC PROJECT LINK</sub>
+      A sensor-based engineering project exploring environmental monitoring, real-time risk estimation and community alert systems.
     </td>
   </tr>
   <tr>
@@ -62,13 +60,12 @@ I'm Viruna, a computing student and developer exploring the intersection of soft
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="assets/projects/modules/studio.dark.svg">
         <source media="(prefers-color-scheme: light)" srcset="assets/projects/modules/studio.light.svg">
-        <img alt="Concept artwork for a reusable design-engineering workflow, not a product screenshot." src="assets/projects/modules/studio.dark.svg" width="380">
+        <img alt="Concept illustration of a design-engineering workbench linking visual design, implementation and quality review. Not a product screenshot." src="assets/projects/modules/studio.dark.svg" width="640">
       </picture>
     </td>
     <td width="52%" valign="middle">
       <strong>VIRUNA Design Studio</strong><br>
-      A reusable development and design-engineering environment focused on professional web development, AI-assisted workflows, motion engineering and quality assurance.<br>
-      <sub>CONCEPT ART · INTERNAL TOOLING PROPOSAL</sub>
+      A reusable development and design-engineering environment focused on professional web development, AI-assisted workflows, motion engineering and quality assurance.
     </td>
   </tr>
 </table>
@@ -77,10 +74,28 @@ I'm Viruna, a computing student and developer exploring the intersection of soft
 
 ### 04 / ENGINEERING CAPABILITIES
 
-- <img src="assets/icons/software-systems.svg" width="26" alt=""> **Software systems** — Building maintainable applications, clear interfaces and dependable data flows.
-- <img src="assets/icons/creative-web.svg" width="26" alt=""> **Creative web engineering** — Designing responsive experiences with original visual systems, interaction and motion.
-- <img src="assets/icons/robotics-embedded.svg" width="26" alt=""> **Robotics and embedded systems** — Exploring sensor-driven devices and the boundary between software and hardware.
-- <img src="assets/icons/ai-workflows.svg" width="26" alt=""> **AI-assisted engineering** — Applying AI-assisted workflows with engineering review and validation.
+<table width="100%">
+  <tr>
+    <td width="50%" valign="top">
+      <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/software-systems.dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/icons/software-systems.light.svg"><img src="assets/icons/software-systems.dark.svg" width="72" alt=""></picture></p>
+      <p><strong>Software systems</strong><br>Building maintainable applications, clear interfaces and dependable data flows.</p>
+    </td>
+    <td width="50%" valign="top">
+      <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/creative-web.dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/icons/creative-web.light.svg"><img src="assets/icons/creative-web.dark.svg" width="72" alt=""></picture></p>
+      <p><strong>Creative web engineering</strong><br>Designing responsive experiences with original visual systems, interaction and motion.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/robotics-embedded.dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/icons/robotics-embedded.light.svg"><img src="assets/icons/robotics-embedded.dark.svg" width="72" alt=""></picture></p>
+      <p><strong>Robotics and embedded systems</strong><br>Exploring sensor-driven devices and the boundary between software and hardware.</p>
+    </td>
+    <td width="50%" valign="top">
+      <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ai-workflows.dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/icons/ai-workflows.light.svg"><img src="assets/icons/ai-workflows.dark.svg" width="72" alt=""></picture></p>
+      <p><strong>AI-assisted engineering</strong><br>Applying AI-assisted workflows with engineering review and validation.</p>
+    </td>
+  </tr>
+</table>
 
 ---
 

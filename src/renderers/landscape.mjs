@@ -1,12 +1,12 @@
 const PALETTES = {
   dark: {
     bg: '#07111a', field: '#0a1b26', slab: '#122d3a', grid: '#397487', edge: '#50d5f4',
-    zero: '#1b3a46', faces: ['#185363', '#167184', '#138ba0', '#12a7bd', '#4dd7ee'],
+    zero: '#132f3a', base: '#0d222c', faces: ['#185363', '#167184', '#138ba0', '#12a7bd', '#4dd7ee'],
     ink: '#e7edf5', muted: '#bed0db', shadow: '#02070b', tower: '#183948', window: '#74e6f5',
   },
   light: {
     bg: '#f3f6f5', field: '#e8efee', slab: '#d7e2e1', grid: '#77999b', edge: '#087c8d',
-    zero: '#bdccca', faces: ['#79aeb1', '#55999e', '#338a92', '#167a84', '#086574'],
+    zero: '#aebfbd', base: '#d3e0df', faces: ['#79aeb1', '#55999e', '#338a92', '#167a84', '#086574'],
     ink: '#152c39', muted: '#3c5864', shadow: '#8da4a3', tower: '#c6dbd9', window: '#087c8d',
   },
 };
@@ -74,12 +74,18 @@ function isoPlot(x, y, count, peak, palette, day, geometry = ISO, maxHeight = 74
   const top = shadeIndex < 0 ? palette.zero : palette.faces[shadeIndex];
   const left = shadeIndex < 0 ? palette.zero : palette.faces[Math.max(0, shadeIndex - 1)];
   const right = shadeIndex < 0 ? palette.zero : palette.faces[shadeIndex];
-  const date = esc(day.date), label = `${date}: ${day.count} ${day.count === 1 ? 'contribution' : 'contributions'}`;
-  const sideL = h ? `<polygon points="${pts([bl, br, tr, tl])}" fill="${left}"/>` : '';
-  const sideR = h ? `<polygon points="${pts([br, fr, tf, tr])}" fill="${right}"/>` : '';
-  const roof = `<polygon points="${pts([tl, tr, tf, tfl])}" fill="${top}" stroke="${count ? palette.edge : palette.grid}" stroke-opacity="${count ? '.54' : '.42'}" stroke-width=".6"/>`;
-  const window = h > 16 ? `<path d="M${(bl[0] + 3).toFixed(2)} ${(bl[1] - Math.min(h - 3, 13)).toFixed(2)}l3 1.2m2.3-.4l2.2 1" fill="none" stroke="${palette.window}" stroke-opacity=".76" stroke-width=".8"/>` : '';
-  return `<g role="img" aria-label="${esc(label)}"><title>${esc(label)}</title>${sideL}${sideR}${roof}${window}</g>`;
+  const date = esc(day.date), label = `${date}: ${day.count}`;
+  // Each date stays at its exact linear height. The inset footprint and split
+  // faces add depth without introducing an unlabelled decorative data mark.
+  const footprint = `<polygon points="${pts([bl, br, fr, fl])}" fill="${count ? palette.base : palette.zero}" stroke="${count ? palette.grid : palette.grid}" stroke-opacity="${count ? '.72' : '.5'}" stroke-width=".55"/>`;
+  const shadow = h > 0 ? `<polygon points="${pts([[bl[0] + 2.4, bl[1] + 2.5], [br[0] + 2.4, br[1] + 2.5], [fr[0] + 2.4, fr[1] + 2.5], [fl[0] + 2.4, fl[1] + 2.5]])}" fill="${palette.shadow}" fill-opacity=".58"/>` : '';
+  const sideL = h ? `<polygon points="${pts([bl, br, tr, tl])}" fill="${left}" stroke="${palette.shadow}" stroke-opacity=".4" stroke-width=".35"/>` : '';
+  const sideR = h ? `<polygon points="${pts([br, fr, tf, tr])}" fill="${right}" stroke="${palette.shadow}" stroke-opacity=".34" stroke-width=".35"/>` : '';
+  const roof = `<polygon points="${pts([tl, tr, tf, tfl])}" fill="${top}" stroke="${count ? palette.edge : palette.grid}" stroke-opacity="${count ? '.9' : '.7'}" stroke-width="${count ? '.75' : '.6'}"/>`;
+  const roofLight = count ? `<path d="M${tl[0].toFixed(2)} ${tl[1].toFixed(2)}L${tr[0].toFixed(2)} ${tr[1].toFixed(2)}L${tf[0].toFixed(2)} ${tf[1].toFixed(2)}" fill="none" stroke="${palette.window}" stroke-opacity=".46" stroke-width=".65"/>` : '';
+  const windowRows = h > 18 ? [.28, .56, .82].map(r => `<path d="M${(bl[0] + 2.2).toFixed(2)} ${(bl[1] - h * r).toFixed(2)}l2.1 .8m2.1-.2l1.8 .7" fill="none" stroke="${palette.window}" stroke-opacity="${r > .75 ? '.54' : '.76'}" stroke-width=".75"/>`).join('') : '';
+  const edgeLight = h > 10 ? `<path d="M${tl[0].toFixed(2)} ${tl[1].toFixed(2)}L${bl[0].toFixed(2)} ${bl[1].toFixed(2)}M${tr[0].toFixed(2)} ${tr[1].toFixed(2)}L${br[0].toFixed(2)} ${br[1].toFixed(2)}" fill="none" stroke="${palette.window}" stroke-opacity=".34" stroke-width=".55"/>` : '';
+  return `<g role="img" aria-label="${esc(label)}">${shadow}${footprint}${sideL}${sideR}${roof}${roofLight}${edgeLight}${windowRows}</g>`;
 }
 
 function makeSignatureTower(palette, x, y) {
@@ -210,7 +216,7 @@ export function renderLandscape(data, { demo = false, theme = 'dark', mobile = f
   const title = demo ? 'ILLUSTRATIVE DATA · NOT ACCOUNT ACTIVITY' : 'GITHUB PROFILE-VISIBLE CONTRIBUTIONS';
   const visibility = demo ? 'SYNTHETIC CALENDAR-SHAPED FIXTURE' : 'BASED ON GITHUB PROFILE CONTRIBUTION ACTIVITY';
   const freshness = demo ? `DEMONSTRATION ONLY · FIXTURE ${esc(data.generatedAt.slice(0, 10))}` : `UPDATED ${esc(data.generatedAt.slice(0, 10))}`;
-  const descriptions = `${visibility}. ${stats.totalContributions} contributions across ${stats.activeDays} active days from ${data.periodStart} through ${periodEnd}. Busiest day ${stats.busiestDayCount} on ${peakDate}. Each date is one chronological plot; building height is linearly proportional to its exact daily count relative to the busiest day. Cyan scale shows share of peak. Decorative VIRUNA pavilion is outside the plot and is not activity data.`;
+  const descriptions = `${visibility}. ${stats.totalContributions} contributions across ${stats.activeDays} active days from ${data.periodStart} through ${periodEnd}. Busiest day ${stats.busiestDayCount} on ${peakDate}. Each labeled date is one chronological contribution plot; its accessible label gives the exact daily contribution count and the building height is linearly proportional to that count relative to the busiest day. Cyan scale shows share of peak. Decorative VIRUNA pavilion is outside the plot and is not activity data.`;
   const legend = bins;
   const pavilion = makeSignatureTower(palette, 88, 305);
   return `<?xml version="1.0" encoding="UTF-8"?>

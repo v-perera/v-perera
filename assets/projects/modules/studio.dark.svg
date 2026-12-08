@@ -1,8 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="220" viewBox="0 0 640 220" role="img" aria-labelledby="title desc" data-theme="dark">
-<title id="title">VIRUNA Design Studio — concept illustration</title><desc id="desc">Original conceptual engineering artwork; not a project screenshot or evidence of a deployed system.</desc>
-<defs><linearGradient id="surface" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0a1620"/><stop offset="1" stop-color="#10232f"/></linearGradient><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#285260" stroke-opacity=".28" stroke-width=".7"/></pattern><radialGradient id="glow"><stop stop-color="#50d5f4" stop-opacity=".14"/><stop offset="1" stop-color="#50d5f4" stop-opacity="0"/></radialGradient></defs>
-<rect width="640" height="220" rx="10" fill="url(#surface)"/><rect width="640" height="220" rx="10" fill="url(#grid)"/><ellipse cx="495" cy="109" rx="155" ry="120" fill="url(#glow)"/>
-<path d="M24 31h42" stroke="#50d5f4" stroke-width="2"/><text x="78" y="35" fill="#9db0bd" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="700" letter-spacing="1.3">03 / DESIGN ENGINEERING</text>
-<text x="28" y="101" fill="#e7edf5" font-family="system-ui,Segoe UI,sans-serif" font-size="23" font-weight="750">VIRUNA Design Studio</text><text x="29" y="126" fill="#9db0bd" font-family="ui-monospace,Consolas,monospace" font-size="10" letter-spacing="1">CONCEPT ART · NOT PROJECT EVIDENCE</text>
-<g stroke="#285260" fill="#10232f"><rect x="325" y="57" width="62" height="105" rx="5"/><rect x="407" y="77" width="62" height="85" rx="5"/><rect x="489" y="42" width="62" height="120" rx="5"/><rect x="571" y="67" width="44" height="95" rx="5"/></g><g fill="none" stroke="#50d5f4" stroke-width="1.7"><path d="M338 81h35m-35 12h25m-25 12h31M420 101l18-11 18 11-18 12zM424 130h34m-34 10h23M503 68h33m-33 12h24m-24 12h29m-29 12h16M581 94h23m-23 10h23m-23 10h17"/><path d="M386 110h18m65 0h18m64 0h20" stroke-dasharray="3 4"/></g><path d="M318 174h300" stroke="#285260"/><path d="M24 198H616" stroke="#285260" stroke-width=".8"/><text x="28" y="214" fill="#9db0bd" font-family="ui-monospace,Consolas,monospace" font-size="8" letter-spacing=".8">SYSTEM / VIRUNA</text><text x="612" y="214" text-anchor="end" fill="#50d5f4" font-family="ui-monospace,Consolas,monospace" font-size="8" letter-spacing=".8">DARK · MODULE 03</text>
+<title id="title">VIRUNA Design Studio — conceptual illustration</title><desc id="desc">A conceptual design-engineering workbench connecting visual systems, frontend implementation, motion studies and quality review. The image is original identity artwork, not project evidence.</desc>
+<defs>
+  <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08131c"/><stop offset="1" stop-color="#102633"/></linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#527cf5" stop-opacity=".68"/><stop offset=".56" stop-color="#50d5f4" stop-opacity=".3"/><stop offset="1" stop-color="#102633"/></linearGradient>
+  <linearGradient id="horizon" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#527cf5" stop-opacity=".46"/><stop offset="1" stop-color="#102633" stop-opacity=".18"/></linearGradient>
+  <linearGradient id="ridge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#527cf5" stop-opacity=".45"/><stop offset=".58" stop-color="#102633"/><stop offset="1" stop-color="#0a1a24"/></linearGradient>
+  <linearGradient id="bench" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#527cf5" stop-opacity=".21"/><stop offset="1" stop-color="#102633"/></linearGradient>
+  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#285260" stroke-opacity=".22" stroke-width=".7"/></pattern>
+  <radialGradient id="light"><stop stop-color="#50d5f4" stop-opacity=".16"/><stop offset="1" stop-color="#50d5f4" stop-opacity="0"/></radialGradient>
+  <filter id="soft-shadow" x="-20%" y="-30%" width="150%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<rect width="640" height="220" rx="8" fill="url(#surface)"/><rect width="640" height="220" rx="8" fill="url(#grid)"/>
+<ellipse cx="420" cy="150" rx="260" ry="105" fill="url(#light)"/><ellipse cx="433" cy="197" rx="205" ry="13" fill="#0a1a24" opacity=".65" filter="url(#soft-shadow)"/>
+<path d="M18 13h604v194H18z" fill="none" stroke="#285260" stroke-opacity=".48"/><path d="M18 18h18m568 0h18M18 202h18m568 0h18" stroke="#50d5f4" stroke-opacity=".64"/>
+<path d="M208 177 398 51l168 95-190 74Z" fill="#0a1a24" stroke="#285260" stroke-width="1.2"/>
+      <path d="M222 169 398 57l152 87-175 69Z" fill="url(#bench)"/>
+      <path d="M222 169 398 57m-143 121L431 77m-111 110L461 94m-80 87 103-66" stroke="#285260" stroke-opacity=".35" stroke-width=".8"/>
+      <path d="m256 157 81-52 61 35-81 52Z" fill="#102633" stroke="#50d5f4" stroke-opacity=".7"/>
+      <path d="m269 155 68-43 43 25-68 44Z" fill="#0a1a24"/>
+      <path d="m281 153 14-9 13 7-14 9Zm22-14 14-9 13 7-14 9Zm22-14 14-9 13 7-14 9Z" fill="#50d5f4" opacity=".72"/>
+      <path d="m285 164 40-25m-29 32 40-25m-29 32 39-25" stroke="#e7edf5" stroke-opacity=".28" stroke-width="1"/>
+      <g transform="translate(350 42) skewY(-8)">
+        <rect width="178" height="78" rx="3" fill="#0a1a24" stroke="#50d5f4" stroke-opacity=".72"/>
+        <path d="M0 14h178M13 26v42" stroke="#285260"/>
+        <circle cx="8" cy="7" r="1.5" fill="#e5b477"/><circle cx="15" cy="7" r="1.5" fill="#50d5f4"/>
+        <path d="M22 24h53m-53 7h81m-81 7h36m-36 7h74m-74 7h58" stroke="#285260" stroke-width="2"/>
+        <path d="M92 25c18 0 12 25 30 25s14-24 30-24m-59 7c18 0 12 25 30 25s14-24 30-24" fill="none" stroke="#50d5f4" stroke-width="1.3"/>
+        <circle cx="122" cy="50" r="3" fill="#e5b477"/>
+      </g>
+      <g transform="translate(486 118)">
+        <path d="M0 7 52-15l61 35-53 25Z" fill="#102633" stroke="#285260"/>
+        <path d="m15 8 35-14 44 25-36 16Z" fill="#183846"/>
+        <path d="m27 8 13-7 13 8-13 7Zm22 12 13-7 13 8-13 7Zm21-11 13-7 13 8-13 7Z" fill="#50d5f4" opacity=".75"/>
+      </g>
+      <path d="M216 180 399 66l163 91-187 73Z" fill="none" stroke="#50d5f4" stroke-opacity=".38"/>
+      <path d="M248 190h331m-298 8h251" stroke="#285260" stroke-opacity=".5"/>
+      <path d="M240 149 203 127m360-12 39-22" stroke="#50d5f4" stroke-opacity=".58" stroke-dasharray="2 5"/>
+      <circle cx="203" cy="127" r="3" fill="#e5b477"/><circle cx="602" cy="93" r="3" fill="#50d5f4"/>
+<path d="M18 212H622" stroke="#285260" stroke-opacity=".5"/>
 </svg>

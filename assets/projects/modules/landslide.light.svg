@@ -1,8 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="220" viewBox="0 0 640 220" role="img" aria-labelledby="title desc" data-theme="light">
-<title id="title">IoT Landslide Early Warning — concept illustration</title><desc id="desc">Original conceptual engineering artwork; not a project screenshot or evidence of a deployed system.</desc>
-<defs><linearGradient id="surface" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f7f6"/><stop offset="1" stop-color="#e7efed"/></linearGradient><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#b5cbc9" stroke-opacity=".28" stroke-width=".7"/></pattern><radialGradient id="glow"><stop stop-color="#087c8d" stop-opacity=".14"/><stop offset="1" stop-color="#087c8d" stop-opacity="0"/></radialGradient></defs>
-<rect width="640" height="220" rx="10" fill="url(#surface)"/><rect width="640" height="220" rx="10" fill="url(#grid)"/><ellipse cx="495" cy="109" rx="155" ry="120" fill="url(#glow)"/>
-<path d="M24 31h42" stroke="#087c8d" stroke-width="2"/><text x="78" y="35" fill="#526a75" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="700" letter-spacing="1.3">02 / ENVIRONMENTAL SENSING</text>
-<text x="28" y="101" fill="#152c39" font-family="system-ui,Segoe UI,sans-serif" font-size="23" font-weight="750">IoT Landslide Early Warning</text><text x="29" y="126" fill="#526a75" font-family="ui-monospace,Consolas,monospace" font-size="10" letter-spacing="1">CONCEPT ART · NOT PROJECT EVIDENCE</text>
-<path d="M318 171c45-14 59-67 108-65 35 2 50 31 78 24 27-7 42-52 83-50" fill="none" stroke="#087c8d" stroke-width="2"/><path d="M318 181c53-9 68-58 110-55 36 3 47 26 76 18 31-9 48-47 83-43M327 190c52-6 68-48 107-44 37 4 47 20 75 11 31-10 45-35 77-30" fill="none" stroke="#b5cbc9" stroke-width="1.3"/><path d="M440 67v53m-13 0h27l-13 23z" fill="#e7efed" stroke="#087c8d" stroke-width="1.6"/><circle cx="440" cy="67" r="5" fill="#956a36"/><path d="M451 80q16 10 0 20m8-27q27 17 0 34" fill="none" stroke="#4168cb" stroke-width="1.5"/><path d="M318 193h270" stroke="#b5cbc9"/><path d="M24 198H616" stroke="#b5cbc9" stroke-width=".8"/><text x="28" y="214" fill="#526a75" font-family="ui-monospace,Consolas,monospace" font-size="8" letter-spacing=".8">SYSTEM / VIRUNA</text><text x="612" y="214" text-anchor="end" fill="#087c8d" font-family="ui-monospace,Consolas,monospace" font-size="8" letter-spacing=".8">LIGHT · MODULE 02</text>
+<title id="title">IoT Landslide Early Warning — conceptual illustration</title><desc id="desc">A conceptual environmental-monitoring scene with layered terrain, a sensor station, solar power, rainfall traces and a community signal path. The image is original identity artwork, not project evidence.</desc>
+<defs>
+  <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#edf3f2"/><stop offset="1" stop-color="#dce9e7"/></linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4168cb" stop-opacity=".68"/><stop offset=".56" stop-color="#087c8d" stop-opacity=".3"/><stop offset="1" stop-color="#dce9e7"/></linearGradient>
+  <linearGradient id="horizon" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4168cb" stop-opacity=".46"/><stop offset="1" stop-color="#dce9e7" stop-opacity=".18"/></linearGradient>
+  <linearGradient id="ridge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4168cb" stop-opacity=".45"/><stop offset=".58" stop-color="#dce9e7"/><stop offset="1" stop-color="#f7faf9"/></linearGradient>
+  <linearGradient id="bench" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4168cb" stop-opacity=".21"/><stop offset="1" stop-color="#dce9e7"/></linearGradient>
+  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#a7c3c2" stroke-opacity=".22" stroke-width=".7"/></pattern>
+  <radialGradient id="light"><stop stop-color="#087c8d" stop-opacity=".16"/><stop offset="1" stop-color="#087c8d" stop-opacity="0"/></radialGradient>
+  <filter id="soft-shadow" x="-20%" y="-30%" width="150%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<rect width="640" height="220" rx="8" fill="url(#surface)"/><rect width="640" height="220" rx="8" fill="url(#grid)"/>
+<ellipse cx="420" cy="150" rx="260" ry="105" fill="url(#light)"/><ellipse cx="433" cy="197" rx="205" ry="13" fill="#f7faf9" opacity=".65" filter="url(#soft-shadow)"/>
+<path d="M18 13h604v194H18z" fill="none" stroke="#a7c3c2" stroke-opacity=".48"/><path d="M18 18h18m568 0h18M18 202h18m568 0h18" stroke="#087c8d" stroke-opacity=".64"/>
+<path d="M164 181 244 99l48 37 76-85 64 54 61-59 94 69v72Z" fill="#f7faf9"/>
+      <path d="m164 181 80-82 48 37 76-85 64 54 61-59 94 69v66Z" fill="url(#ridge)"/>
+      <path d="m164 181 80-82 48 37-29 34-37-21-42 41Z" fill="#cfdfdc"/>
+      <path d="m298 136 70-85 64 54-33 29-34-17-29 34Z" fill="#c7dcd9" opacity=".9"/>
+      <path d="m432 105 61-59 94 69v26l-49-30-38 19-29-21-27 25Z" fill="#cfdfdc"/>
+      <g fill="none" stroke="#087c8d" stroke-opacity=".48" stroke-width="1"><path d="M176 169q56-30 97-11t91-11q47-26 98-8t102-5"/><path d="M185 177q49-24 87-8t89-10q46-23 100-6t97-3"/><path d="M195 184q44-17 79-5t86-9q47-19 102-4t86-2"/><path d="m265 137 10 9m-7-19 14 14m123-65 16 14m-7-25 22 19m105 25 14 11" stroke="#152c39" stroke-opacity=".45"/></g>
+      <path d="M185 185h389" stroke="#087c8d" stroke-opacity=".65"/>
+      <path d="M382 176V105l24-14 24 14v71Z" fill="#dce9e7" stroke="#087c8d" stroke-width="1.4"/>
+      <path d="m382 105 24-14 24 14-24 15Z" fill="#c7dcd9" stroke="#087c8d" stroke-width="1"/>
+      <path d="M390 119v54m32-53v53M398 126h16m-16 7h16" stroke="#a7c3c2" stroke-width="1.2"/>
+      <circle cx="406" cy="145" r="4" fill="#986b36"/><path d="M406 145v12" stroke="#986b36" stroke-width="1.3"/>
+      <path d="M403 91V72m0 0h45l-6 20h-39Z" fill="#4168cb" stroke="#152c39" stroke-opacity=".6"/><path d="M411 73v18m11-18v18m11-18v18m-31-9h40" stroke="#152c39" stroke-opacity=".42" stroke-width=".8"/>
+      <path d="M430 119q24 11 0 23m7-32q39 20 0 42m8-52q54 30 0 62" fill="none" stroke="#087c8d" stroke-opacity=".75" stroke-width="1.3"/>
+      <path d="M241 166v-25m0 0-16 17m16-17 17 17m-17 8v18" fill="none" stroke="#986b36" stroke-width="1.5"/><circle cx="241" cy="135" r="3" fill="#986b36"/>
+      <path d="M490 171h85l-28-18h-58Z" fill="#dce9e7" stroke="#a7c3c2"/><path d="M512 153v-28h39v28m-31-20h23m-23 6h23" fill="none" stroke="#a7c3c2"/><circle cx="546" cy="133" r="4" fill="#087c8d"/>
+      <path d="M171 190h429" stroke="#a7c3c2" stroke-opacity=".55"/>
+<path d="M18 212H622" stroke="#a7c3c2" stroke-opacity=".5"/>
 </svg>

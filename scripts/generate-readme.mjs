@@ -66,7 +66,10 @@ if (!publicationMode) {
     const file = `${name}.${theme}.svg`;
     await copyFile(resolve(root, `assets/projects/modules/${file}`), resolve(publishAssets, `projects/modules/${file}`));
   }
-  for (const file of ['software-systems.svg', 'creative-web.svg', 'robotics-embedded.svg', 'ai-workflows.svg']) await copyFile(resolve(root, `assets/icons/${file}`), resolve(publishAssets, `icons/${file}`));
+  for (const name of ['software-systems', 'creative-web', 'robotics-embedded', 'ai-workflows']) for (const theme of ['dark', 'light']) {
+    const file = `${name}.${theme}.svg`;
+    await copyFile(resolve(root, `assets/icons/${file}`), resolve(publishAssets, `icons/${file}`));
+  }
   for (const theme of ['dark', 'light']) await copyFile(resolve(root, `assets/brand/viruna-footer.${theme}.svg`), resolve(publishAssets, `brand/viruna-footer.${theme}.svg`));
   await mkdir(resolve(root, 'publish/.github/workflows'), { recursive: true });
   await mkdir(resolve(root, 'publish/scripts'), { recursive: true });

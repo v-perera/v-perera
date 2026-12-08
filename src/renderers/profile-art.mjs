@@ -1,24 +1,105 @@
 const palettes = {
-  dark: { bg: '#0a1620', panel: '#10232f', line: '#285260', ink: '#e7edf5', muted: '#9db0bd', cyan: '#50d5f4', blue: '#527cf5', warm: '#dcae73', zero: '#09121a' },
-  light: { bg: '#f4f7f6', panel: '#e7efed', line: '#b5cbc9', ink: '#152c39', muted: '#526a75', cyan: '#087c8d', blue: '#4168cb', warm: '#956a36', zero: '#ffffff' },
+  dark: { bg: '#08131c', panel: '#102633', raised: '#183846', line: '#285260', ink: '#e7edf5', muted: '#9db0bd', cyan: '#50d5f4', blue: '#527cf5', warm: '#e5b477', terrain: '#173442', deep: '#0a1a24' },
+  light: { bg: '#edf3f2', panel: '#dce9e7', raised: '#c7dcd9', line: '#a7c3c2', ink: '#152c39', muted: '#526a75', cyan: '#087c8d', blue: '#4168cb', warm: '#986b36', terrain: '#cfdfdc', deep: '#f7faf9' },
 };
 
 const projects = {
   portfolio: {
-    label: '01 / PORTFOLIO SYSTEM', title: 'VIRUNA/ Portfolio',
-    artwork: p => `<g fill="none" stroke="${p.cyan}" stroke-width="1.4"><path d="M331 52h248v120H331z"/><path d="M331 74h248M350 95h90m-90 12h120m-120 12h78"/><path d="M482 98h72v55h-72z" stroke="${p.blue}"/><circle cx="518" cy="126" r="17" stroke="${p.cyan}"/><path d="M508 126h20m-10-10v20"/></g><circle cx="536" cy="105" r="40" fill="${p.cyan}" opacity=".07"/><path d="M330 174h250" stroke="${p.line}"/>`,
+    title: 'VIRUNA/ Portfolio',
+    desc: 'A conceptual portfolio environment: a crafted editorial surface framed by orbit lines, layered case-study panels and a luminous horizon.',
+    artwork: p => `
+      <path d="M235 178 366 61l123 106-87 30Z" fill="${p.deep}" stroke="${p.line}" stroke-width="1.2"/>
+      <path d="M238 173 365 64l119 102-88 25Z" fill="url(#horizon)"/>
+      <path d="m238 173 65-56 23 21 20-12 42 44-1 19Z" fill="${p.terrain}"/>
+      <path d="m308 147 39-36 21 22 14-10 45 42-40 25Z" fill="${p.raised}" opacity=".76"/>
+      <path d="M245 169 366 66m-93 113 113-97m-88 100 105-90" fill="none" stroke="${p.ink}" stroke-opacity=".16" stroke-width=".8"/>
+      <path d="M230 181 367 57l130 110-96 37Z" fill="none" stroke="${p.cyan}" stroke-opacity=".72" stroke-width="1.1"/>
+      <path d="M252 166h188m-15 13h50" stroke="${p.ink}" stroke-opacity=".43" stroke-width="1"/>
+      <path d="M267 174 367 83l100 84" fill="none" stroke="${p.cyan}" stroke-opacity=".5" stroke-width=".7"/>
+      <g transform="translate(346 36) skewY(-5)">
+        <rect x="0" y="0" width="255" height="148" rx="5" fill="${p.deep}" stroke="${p.cyan}" stroke-opacity=".76" stroke-width="1.4"/>
+        <path d="M0 19h255" stroke="${p.line}"/><circle cx="12" cy="10" r="2" fill="${p.warm}"/><circle cx="21" cy="10" r="2" fill="${p.cyan}" opacity=".8"/><path d="M37 10h58" stroke="${p.line}" stroke-width="2"/>
+        <rect x="13" y="30" width="139" height="70" rx="2" fill="url(#screen)"/>
+        <path d="m13 91 38-29 17 12 24-26 60 52Z" fill="${p.raised}"/><path d="m13 93 39-22 18 11 26-15 56 35H13Z" fill="${p.terrain}"/>
+        <circle cx="125" cy="48" r="10" fill="${p.warm}" opacity=".84"/>
+        <path d="M13 110h139m-139 7h92m-92 7h118" stroke="${p.line}" stroke-width="2"/>
+        <rect x="166" y="30" width="75" height="107" rx="2" fill="${p.panel}" stroke="${p.line}"/>
+        <path d="M176 41h54m-54 6h38M176 66h52m-52 6h40m-40 6h48m-48 23h52" stroke="${p.line}" stroke-width="2"/>
+        <rect x="176" y="87" width="52" height="27" rx="1" fill="${p.raised}"/><path d="m179 108 13-12 8 6 8-9 17 17Z" fill="${p.cyan}" opacity=".6"/>
+      </g>
+      <g fill="none" stroke="${p.cyan}" stroke-opacity=".65"><ellipse cx="308" cy="104" rx="50" ry="19" transform="rotate(-29 308 104)"/><ellipse cx="308" cy="104" rx="62" ry="26" transform="rotate(-29 308 104)" stroke-dasharray="2 5"/></g>
+      <circle cx="265" cy="128" r="3" fill="${p.warm}"/><circle cx="352" cy="77" r="2.5" fill="${p.cyan}"/>
+      <path d="M246 188h353" stroke="${p.cyan}" stroke-opacity=".35"/>
+    `,
   },
   landslide: {
-    label: '02 / ENVIRONMENTAL SENSING', title: 'IoT Landslide Early Warning',
-    artwork: p => `<path d="M318 171c45-14 59-67 108-65 35 2 50 31 78 24 27-7 42-52 83-50" fill="none" stroke="${p.cyan}" stroke-width="2"/><path d="M318 181c53-9 68-58 110-55 36 3 47 26 76 18 31-9 48-47 83-43M327 190c52-6 68-48 107-44 37 4 47 20 75 11 31-10 45-35 77-30" fill="none" stroke="${p.line}" stroke-width="1.3"/><path d="M440 67v53m-13 0h27l-13 23z" fill="${p.panel}" stroke="${p.cyan}" stroke-width="1.6"/><circle cx="440" cy="67" r="5" fill="${p.warm}"/><path d="M451 80q16 10 0 20m8-27q27 17 0 34" fill="none" stroke="${p.blue}" stroke-width="1.5"/><path d="M318 193h270" stroke="${p.line}"/>`,
+    title: 'IoT Landslide Early Warning',
+    desc: 'A conceptual environmental-monitoring scene with layered terrain, a sensor station, solar power, rainfall traces and a community signal path.',
+    artwork: p => `
+      <path d="M164 181 244 99l48 37 76-85 64 54 61-59 94 69v72Z" fill="${p.deep}"/>
+      <path d="m164 181 80-82 48 37 76-85 64 54 61-59 94 69v66Z" fill="url(#ridge)"/>
+      <path d="m164 181 80-82 48 37-29 34-37-21-42 41Z" fill="${p.terrain}"/>
+      <path d="m298 136 70-85 64 54-33 29-34-17-29 34Z" fill="${p.raised}" opacity=".9"/>
+      <path d="m432 105 61-59 94 69v26l-49-30-38 19-29-21-27 25Z" fill="${p.terrain}"/>
+      <g fill="none" stroke="${p.cyan}" stroke-opacity=".48" stroke-width="1"><path d="M176 169q56-30 97-11t91-11q47-26 98-8t102-5"/><path d="M185 177q49-24 87-8t89-10q46-23 100-6t97-3"/><path d="M195 184q44-17 79-5t86-9q47-19 102-4t86-2"/><path d="m265 137 10 9m-7-19 14 14m123-65 16 14m-7-25 22 19m105 25 14 11" stroke="${p.ink}" stroke-opacity=".45"/></g>
+      <path d="M185 185h389" stroke="${p.cyan}" stroke-opacity=".65"/>
+      <path d="M382 176V105l24-14 24 14v71Z" fill="${p.panel}" stroke="${p.cyan}" stroke-width="1.4"/>
+      <path d="m382 105 24-14 24 14-24 15Z" fill="${p.raised}" stroke="${p.cyan}" stroke-width="1"/>
+      <path d="M390 119v54m32-53v53M398 126h16m-16 7h16" stroke="${p.line}" stroke-width="1.2"/>
+      <circle cx="406" cy="145" r="4" fill="${p.warm}"/><path d="M406 145v12" stroke="${p.warm}" stroke-width="1.3"/>
+      <path d="M403 91V72m0 0h45l-6 20h-39Z" fill="${p.blue}" stroke="${p.ink}" stroke-opacity=".6"/><path d="M411 73v18m11-18v18m11-18v18m-31-9h40" stroke="${p.ink}" stroke-opacity=".42" stroke-width=".8"/>
+      <path d="M430 119q24 11 0 23m7-32q39 20 0 42m8-52q54 30 0 62" fill="none" stroke="${p.cyan}" stroke-opacity=".75" stroke-width="1.3"/>
+      <path d="M241 166v-25m0 0-16 17m16-17 17 17m-17 8v18" fill="none" stroke="${p.warm}" stroke-width="1.5"/><circle cx="241" cy="135" r="3" fill="${p.warm}"/>
+      <path d="M490 171h85l-28-18h-58Z" fill="${p.panel}" stroke="${p.line}"/><path d="M512 153v-28h39v28m-31-20h23m-23 6h23" fill="none" stroke="${p.line}"/><circle cx="546" cy="133" r="4" fill="${p.cyan}"/>
+      <path d="M171 190h429" stroke="${p.line}" stroke-opacity=".55"/>
+    `,
   },
   studio: {
-    label: '03 / DESIGN ENGINEERING', title: 'VIRUNA Design Studio',
-    artwork: p => `<g stroke="${p.line}" fill="${p.panel}"><rect x="325" y="57" width="62" height="105" rx="5"/><rect x="407" y="77" width="62" height="85" rx="5"/><rect x="489" y="42" width="62" height="120" rx="5"/><rect x="571" y="67" width="44" height="95" rx="5"/></g><g fill="none" stroke="${p.cyan}" stroke-width="1.7"><path d="M338 81h35m-35 12h25m-25 12h31M420 101l18-11 18 11-18 12zM424 130h34m-34 10h23M503 68h33m-33 12h24m-24 12h29m-29 12h16M581 94h23m-23 10h23m-23 10h17"/><path d="M386 110h18m65 0h18m64 0h20" stroke-dasharray="3 4"/></g><path d="M318 174h300" stroke="${p.line}"/>`,
+    title: 'VIRUNA Design Studio',
+    desc: 'A conceptual design-engineering workbench connecting visual systems, frontend implementation, motion studies and quality review.',
+    artwork: p => `
+      <path d="M208 177 398 51l168 95-190 74Z" fill="${p.deep}" stroke="${p.line}" stroke-width="1.2"/>
+      <path d="M222 169 398 57l152 87-175 69Z" fill="url(#bench)"/>
+      <path d="M222 169 398 57m-143 121L431 77m-111 110L461 94m-80 87 103-66" stroke="${p.line}" stroke-opacity=".35" stroke-width=".8"/>
+      <path d="m256 157 81-52 61 35-81 52Z" fill="${p.panel}" stroke="${p.cyan}" stroke-opacity=".7"/>
+      <path d="m269 155 68-43 43 25-68 44Z" fill="${p.deep}"/>
+      <path d="m281 153 14-9 13 7-14 9Zm22-14 14-9 13 7-14 9Zm22-14 14-9 13 7-14 9Z" fill="${p.cyan}" opacity=".72"/>
+      <path d="m285 164 40-25m-29 32 40-25m-29 32 39-25" stroke="${p.ink}" stroke-opacity=".28" stroke-width="1"/>
+      <g transform="translate(350 42) skewY(-8)">
+        <rect width="178" height="78" rx="3" fill="${p.deep}" stroke="${p.cyan}" stroke-opacity=".72"/>
+        <path d="M0 14h178M13 26v42" stroke="${p.line}"/>
+        <circle cx="8" cy="7" r="1.5" fill="${p.warm}"/><circle cx="15" cy="7" r="1.5" fill="${p.cyan}"/>
+        <path d="M22 24h53m-53 7h81m-81 7h36m-36 7h74m-74 7h58" stroke="${p.line}" stroke-width="2"/>
+        <path d="M92 25c18 0 12 25 30 25s14-24 30-24m-59 7c18 0 12 25 30 25s14-24 30-24" fill="none" stroke="${p.cyan}" stroke-width="1.3"/>
+        <circle cx="122" cy="50" r="3" fill="${p.warm}"/>
+      </g>
+      <g transform="translate(486 118)">
+        <path d="M0 7 52-15l61 35-53 25Z" fill="${p.panel}" stroke="${p.line}"/>
+        <path d="m15 8 35-14 44 25-36 16Z" fill="${p.raised}"/>
+        <path d="m27 8 13-7 13 8-13 7Zm22 12 13-7 13 8-13 7Zm21-11 13-7 13 8-13 7Z" fill="${p.cyan}" opacity=".75"/>
+      </g>
+      <path d="M216 180 399 66l163 91-187 73Z" fill="none" stroke="${p.cyan}" stroke-opacity=".38"/>
+      <path d="M248 190h331m-298 8h251" stroke="${p.line}" stroke-opacity=".5"/>
+      <path d="M240 149 203 127m360-12 39-22" stroke="${p.cyan}" stroke-opacity=".58" stroke-dasharray="2 5"/>
+      <circle cx="203" cy="127" r="3" fill="${p.warm}"/><circle cx="602" cy="93" r="3" fill="${p.cyan}"/>
+    `,
   },
   robotics: {
-    label: '04 / PHYSICAL COMPUTING', title: 'Robotics and Physical AI',
-    artwork: p => `<path d="M330 174h280M350 166l44-18 47 17-45 18z" fill="${p.panel}" stroke="${p.line}"/><path d="M390 151l18-49 23-7 20 39M430 95l58-35 20 12-48 42" fill="none" stroke="${p.cyan}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="408" cy="101" r="13" fill="${p.panel}" stroke="${p.edge}" stroke-width="3"/><circle cx="490" cy="62" r="11" fill="${p.panel}" stroke="${p.edge}" stroke-width="3"/><path d="M505 70l21-10 11 7-17 16" fill="none" stroke="${p.ink}" stroke-width="4" stroke-linecap="round"/><rect x="548" y="101" width="55" height="48" rx="4" fill="${p.panel}" stroke="${p.edge}" stroke-width="1.5"/><path d="M558 113h14v14h-14zm23 0h12m-12 9h12m-23 11h35" fill="none" stroke="${p.cyan}" stroke-width="1.5"/><circle cx="565" cy="140" r="2" fill="${p.warm}"/><circle cx="586" cy="140" r="2" fill="${p.cyan}"/><path d="M500 110q19 11 0 22m8-30q34 19 0 38" fill="none" stroke="${p.blue}" stroke-width="1.5"/><circle cx="509" cy="121" r="45" fill="none" stroke="${p.line}" stroke-dasharray="2 6"/>`,
+    title: 'Robotics and Physical AI',
+    desc: 'Concept art for robotics and physical-computing exploration, not a completed project or hardware claim.',
+    artwork: p => `
+      <path d="M235 176 403 90l115 67-166 46Z" fill="${p.panel}" stroke="${p.line}"/>
+      <path d="M249 174 403 96l98 58-151 42Z" fill="${p.deep}"/>
+      <path d="M262 169 404 98m-114 79 142-72m-112 77 142-72m-108 79 137-69" stroke="${p.line}" stroke-opacity=".42" stroke-width=".8"/>
+      <path d="M365 157 382 99l30-15 21 12 33-27 21 12-39 41-25 7-13 51Z" fill="${p.raised}" stroke="${p.cyan}" stroke-width="1.2"/>
+      <path d="m412 84 21 12-3 30-23-13Z" fill="${p.panel}" stroke="${p.cyan}"/><path d="m432 96 33-27 21 12-39 41-17 4Z" fill="${p.panel}" stroke="${p.cyan}"/>
+      <circle cx="382" cy="99" r="8" fill="${p.deep}" stroke="${p.warm}" stroke-width="2"/><circle cx="465" cy="70" r="7" fill="${p.deep}" stroke="${p.warm}" stroke-width="2"/>
+      <path d="m482 81 16 5-15 20-12-7Z" fill="${p.cyan}" stroke="${p.ink}" stroke-opacity=".65"/>
+      <path d="M363 154v19m0-7h55" stroke="${p.warm}" stroke-width="1.5"/>
+      <rect x="524" y="102" width="60" height="55" rx="3" fill="${p.deep}" stroke="${p.cyan}" stroke-width="1.2"/><path d="M533 111h17v14h-17zm25 0h17m-17 7h17m-42 15h42m-42 7h23" fill="none" stroke="${p.line}" stroke-width="1.3"/><circle cx="541" cy="119" r="2" fill="${p.cyan}"/><circle cx="571" cy="146" r="2" fill="${p.warm}"/>
+      <path d="M500 120q17 11 0 22m6-30q29 19 0 38m7-46q42 27 0 54" fill="none" stroke="${p.cyan}" stroke-opacity=".7"/>
+      <path d="M213 186h389" stroke="${p.cyan}" stroke-opacity=".44"/>
+    `,
   },
 };
 
@@ -28,13 +109,37 @@ export function renderProjectModule(name, theme = 'dark') {
   const project = projects[name], p = palettes[theme];
   if (!project || !p) throw new Error('Unknown project module or theme.');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="220" viewBox="0 0 640 220" role="img" aria-labelledby="title desc" data-theme="${theme}">
-<title id="title">${esc(project.title)} — concept illustration</title><desc id="desc">Original conceptual engineering artwork; not a project screenshot or evidence of a deployed system.</desc>
-<defs><linearGradient id="surface" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${p.bg}"/><stop offset="1" stop-color="${p.panel}"/></linearGradient><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="${p.line}" stroke-opacity=".28" stroke-width=".7"/></pattern><radialGradient id="glow"><stop stop-color="${p.cyan}" stop-opacity=".14"/><stop offset="1" stop-color="${p.cyan}" stop-opacity="0"/></radialGradient></defs>
-<rect width="640" height="220" rx="10" fill="url(#surface)"/><rect width="640" height="220" rx="10" fill="url(#grid)"/><ellipse cx="495" cy="109" rx="155" ry="120" fill="url(#glow)"/>
-<path d="M24 31h42" stroke="${p.cyan}" stroke-width="2"/><text x="78" y="35" fill="${p.muted}" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="700" letter-spacing="1.3">${esc(project.label)}</text>
-<text x="28" y="101" fill="${p.ink}" font-family="system-ui,Segoe UI,sans-serif" font-size="23" font-weight="750">${esc(project.title)}</text><text x="29" y="126" fill="${p.muted}" font-family="ui-monospace,Consolas,monospace" font-size="10" letter-spacing="1">CONCEPT ART · NOT PROJECT EVIDENCE</text>
-${project.artwork(p)}<path d="M24 198H616" stroke="${p.line}" stroke-width=".8"/><text x="28" y="214" fill="${p.muted}" font-family="ui-monospace,Consolas,monospace" font-size="8" letter-spacing=".8">SYSTEM / VIRUNA</text><text x="612" y="214" text-anchor="end" fill="${p.cyan}" font-family="ui-monospace,Consolas,monospace" font-size="8" letter-spacing=".8">${theme.toUpperCase()} · MODULE 0${Object.keys(projects).indexOf(name) + 1}</text>
+<title id="title">${esc(project.title)} — conceptual illustration</title><desc id="desc">${esc(project.desc)} The image is original identity artwork, not project evidence.</desc>
+<defs>
+  <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${p.bg}"/><stop offset="1" stop-color="${p.panel}"/></linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${p.blue}" stop-opacity=".68"/><stop offset=".56" stop-color="${p.cyan}" stop-opacity=".3"/><stop offset="1" stop-color="${p.panel}"/></linearGradient>
+  <linearGradient id="horizon" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${p.blue}" stop-opacity=".46"/><stop offset="1" stop-color="${p.panel}" stop-opacity=".18"/></linearGradient>
+  <linearGradient id="ridge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${p.blue}" stop-opacity=".45"/><stop offset=".58" stop-color="${p.panel}"/><stop offset="1" stop-color="${p.deep}"/></linearGradient>
+  <linearGradient id="bench" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${p.blue}" stop-opacity=".21"/><stop offset="1" stop-color="${p.panel}"/></linearGradient>
+  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="${p.line}" stroke-opacity=".22" stroke-width=".7"/></pattern>
+  <radialGradient id="light"><stop stop-color="${p.cyan}" stop-opacity=".16"/><stop offset="1" stop-color="${p.cyan}" stop-opacity="0"/></radialGradient>
+  <filter id="soft-shadow" x="-20%" y="-30%" width="150%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<rect width="640" height="220" rx="8" fill="url(#surface)"/><rect width="640" height="220" rx="8" fill="url(#grid)"/>
+<ellipse cx="420" cy="150" rx="260" ry="105" fill="url(#light)"/><ellipse cx="433" cy="197" rx="205" ry="13" fill="${p.deep}" opacity=".65" filter="url(#soft-shadow)"/>
+<path d="M18 13h604v194H18z" fill="none" stroke="${p.line}" stroke-opacity=".48"/><path d="M18 18h18m568 0h18M18 202h18m568 0h18" stroke="${p.cyan}" stroke-opacity=".64"/>
+${project.artwork(p).trim()}
+<path d="M18 212H622" stroke="${p.line}" stroke-opacity=".5"/>
 </svg>`;
+}
+
+const iconArt = {
+  'software-systems': `<path d="m12 25 27-14 29 14-29 15Z" fill="url(#tile)" stroke="currentColor"/><path d="m12 38 27 15 29-15M12 50l27 15 29-15" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="m25 25 14 8 15-8M39 18v15" fill="none" stroke="currentColor" stroke-opacity=".72"/><circle cx="39" cy="39" r="31" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-dasharray="2 5"/>`,
+  'creative-web': `<rect x="9" y="12" width="62" height="48" rx="4" fill="url(#tile)" stroke="currentColor"/><path d="M9 23h62" stroke="currentColor"/><circle cx="16" cy="18" r="1.5" fill="currentColor"/><circle cx="22" cy="18" r="1.5" fill="currentColor" opacity=".65"/><path d="m29 35-7 7 7 7m21-14 7 7-7 7m-5-19-7 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 68h32m-16-8v8" stroke="currentColor" stroke-width="2.4"/><path d="M15 29h50" stroke="currentColor" stroke-opacity=".26" stroke-dasharray="2 4"/>`,
+  'robotics-embedded': `<path d="M12 57 39 68 68 54 41 43Z" fill="url(#tile)" stroke="currentColor"/><path d="m27 51 7-20 10-5 9 5 11-10 7 5-14 15-9 4-5 17" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="31" r="5" fill="var(--icon-bg)" stroke="currentColor" stroke-width="2.4"/><circle cx="53" cy="31" r="4.5" fill="var(--icon-bg)" stroke="currentColor" stroke-width="2.4"/><path d="m59 24 7-4 5 3-7 8Z" fill="currentColor"/><path d="M19 15h14m-7-7v14m34 34q8-5 0-10m4 14q14-9 0-18" fill="none" stroke="currentColor" stroke-opacity=".66" stroke-width="1.6"/>`,
+  'ai-workflows': `<path d="M39 10 63 24v30L39 68 15 54V24Z" fill="url(#tile)" stroke="currentColor"/><g fill="var(--icon-bg)" stroke="currentColor" stroke-width="2"><circle cx="39" cy="22" r="5"/><circle cx="25" cy="42" r="5"/><circle cx="53" cy="42" r="5"/><circle cx="39" cy="58" r="5"/></g><path d="m36 26-8 12m16-12 8 12m-23 5h19m-11 5v7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M39 5v4m30 19 4-2m-4 27 4 2M9 28l-4-2m4 27-4 2" stroke="currentColor" stroke-width="1.5"/>`,
+};
+
+export function renderCapabilityIcon(name, theme = 'dark') {
+  const p = palettes[theme], art = iconArt[name];
+  if (!p || !art) throw new Error('Unknown capability icon or theme.');
+  const themedArt = art.replaceAll('currentColor', p.cyan).replaceAll('var(--icon-bg)', p.bg);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" role="img" aria-label="${name.replaceAll('-', ' ')} capability illustration" data-theme="${theme}"><defs><linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${p.cyan}" stop-opacity=".22"/><stop offset="1" stop-color="${p.blue}" stop-opacity=".1"/></linearGradient></defs><rect x="2" y="2" width="76" height="76" rx="13" fill="${p.bg}" stroke="${p.line}"/><path d="M8 15V8h7m50 0h7v7M8 65v7h7m50 0h7v-7" fill="none" stroke="${p.cyan}" stroke-opacity=".58"/>${themedArt}</svg>`;
 }
 
 export function renderAvatarProposal(kind) {
@@ -56,4 +161,5 @@ export function renderFooter(theme = 'dark') {
 }
 
 export const projectModuleNames = Object.freeze(Object.keys(projects));
+export const capabilityIconNames = Object.freeze(Object.keys(iconArt));
 export const avatarProposalNames = Object.freeze(['monogram', 'signal', 'personal']);
