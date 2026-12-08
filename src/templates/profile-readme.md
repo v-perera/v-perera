@@ -1,68 +1,91 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero/system-viruna-dark.jpg">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero/system-viruna-light.jpg">
-  <img alt="SYSTEM: VIRUNA/ engineering laboratory concept art with an orbital visualization, developer workstation, robotic arm and electronics; conceptual artwork, not project evidence." src="assets/hero/system-viruna-dark.jpg" width="1600" height="398">
+  <img alt="SYSTEM: VIRUNA/ engineering laboratory concept artwork: software workstations, orbital schematics, robotics and electronics. This is identity artwork, not project evidence." src="assets/hero/system-viruna-dark.jpg" width="1200">
 </picture>
 
-## 01 / Identity
-
-I'm Viruna, a computing student and developer exploring the intersection of software engineering, creative web experiences, robotics and embedded systems.
+### 01 / SYSTEM IDENTITY
 
 **Engineering digital and physical systems.**
 
----
+I'm Viruna, a computing student and developer exploring the intersection of software engineering, creative web experiences, robotics and embedded systems.
 
-## 02 / Selected engineering work
-
-Project illustrations below are original concept art, not screenshots or evidence of completed work.
-
-### VIRUNA/ Portfolio
-
-![Concept illustration for VIRUNA/ Portfolio. Original artwork, not a project screenshot.](assets/projects/portfolio-concept.svg)
-
-An interactive personal portfolio combining creative frontend engineering, motion design, project presentation and content management.
-
-### IoT Landslide Early Warning System
-
-![Concept illustration of environmental sensors on a hillside. Original artwork, not a deployment or project screenshot.](assets/projects/landslide-concept.svg)
-
-A sensor-based engineering project exploring environmental monitoring, real-time risk estimation and community alert systems.
-
-### VIRUNA Design Studio
-
-![Concept illustration of a design engineering workbench. Original artwork, not a product screenshot.](assets/projects/design-studio-concept.svg)
-
-A reusable development and design-engineering environment focused on professional web development, AI-assisted workflows, motion engineering and quality assurance.
+<sub>SOFTWARE SYSTEMS&nbsp; / &nbsp;CREATIVE WEB&nbsp; / &nbsp;ROBOTICS &amp; EMBEDDED</sub>
 
 ---
 
-## 03 / Contribution landscape
+### 02 / CONTRIBUTION CITY
 
 <!-- ACTIVITY_MODULE -->
 
 ---
 
-## 04 / Engineering capabilities
+### 03 / SELECTED ENGINEERING WORK
 
-- **Software systems** — Building maintainable applications and tools, with attention to reliable data flows and clear interfaces.
-- **Creative web engineering** — Designing responsive web experiences with original visual systems, interaction and motion.
-- **Robotics and embedded systems** — Exploring sensor-driven devices, embedded logic and the boundary between software and hardware.
-- **AI-assisted engineering** — Applying AI-assisted workflows to research and implementation, with engineering review and validation in the loop.
+<sub>Original project concept illustrations are labeled; they are not screenshots or proof of completed deployments.</sub>
+
+<table width="100%">
+  <tr>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/projects/modules/portfolio.dark.svg">
+        <source media="(prefers-color-scheme: light)" srcset="assets/projects/modules/portfolio.light.svg">
+        <img alt="Concept artwork for VIRUNA/ Portfolio, not a project screenshot." src="assets/projects/modules/portfolio.dark.svg" width="380">
+      </picture><br>
+      <strong>VIRUNA/ Portfolio</strong><br>
+      An interactive personal portfolio combining creative frontend engineering, motion design, project presentation and content management.<br>
+      <sub>CONCEPT ART · NO PUBLIC PROJECT LINK</sub>
+    </td>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/projects/modules/landslide.dark.svg">
+        <source media="(prefers-color-scheme: light)" srcset="assets/projects/modules/landslide.light.svg">
+        <img alt="Concept artwork for environmental sensing and landslide risk signals, not a deployment screenshot." src="assets/projects/modules/landslide.dark.svg" width="380">
+      </picture><br>
+      <strong>IoT Landslide Early Warning System</strong><br>
+      A sensor-based engineering project exploring environmental monitoring, real-time risk estimation and community alert systems.<br>
+      <sub>CONCEPT ART · NO PUBLIC PROJECT LINK</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="48%" valign="middle">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/projects/modules/studio.dark.svg">
+        <source media="(prefers-color-scheme: light)" srcset="assets/projects/modules/studio.light.svg">
+        <img alt="Concept artwork for a reusable design-engineering workflow, not a product screenshot." src="assets/projects/modules/studio.dark.svg" width="380">
+      </picture>
+    </td>
+    <td width="52%" valign="middle">
+      <strong>VIRUNA Design Studio</strong><br>
+      A reusable development and design-engineering environment focused on professional web development, AI-assisted workflows, motion engineering and quality assurance.<br>
+      <sub>CONCEPT ART · INTERNAL TOOLING PROPOSAL</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## 05 / Areas of exploration
+### 04 / ENGINEERING CAPABILITIES
 
-- **Portfolio development** — Interface craft, project stories and content structure.
-- **Design Studio infrastructure** — Reusable tooling, AI-assisted workflows and quality engineering.
-- **Robotics and Physical AI** — Embodied systems, robotics and controls.
-- **IoT and embedded engineering** — Sensors, data and connected physical systems.
-- **Open-source development** — Useful tools and sustained work from non-confidential projects.
+- <img src="assets/icons/software-systems.svg" width="26" alt=""> **Software systems** — Building maintainable applications, clear interfaces and dependable data flows.
+- <img src="assets/icons/creative-web.svg" width="26" alt=""> **Creative web engineering** — Designing responsive experiences with original visual systems, interaction and motion.
+- <img src="assets/icons/robotics-embedded.svg" width="26" alt=""> **Robotics and embedded systems** — Exploring sensor-driven devices and the boundary between software and hardware.
+- <img src="assets/icons/ai-workflows.svg" width="26" alt=""> **AI-assisted engineering** — Applying AI-assisted workflows with engineering review and validation.
 
 ---
 
-## 06 / Connect
+### 05 / AREAS OF EXPLORATION
+
+**Portfolio systems** · **Design Studio infrastructure** · **Robotics and Physical AI** · **IoT and embedded engineering** · **Meaningful open-source development**
+
+---
+
+### 06 / CONNECT
 
 [GitHub · v-perera](https://github.com/v-perera)
 
-`SYSTEM: VIRUNA/` · BUILD / EXPERIMENT / EVOLVE
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/viruna-footer.dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/brand/viruna-footer.light.svg">
+  <img alt="VIRUNA/ — build, experiment, evolve." src="assets/brand/viruna-footer.dark.svg" width="1200">
+</picture>

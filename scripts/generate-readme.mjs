@@ -23,7 +23,7 @@ try {
   if (daysTotal !== meta.totalContributions || activeDays !== meta.activeDays || busiest !== meta.busiestDayCount) throw new Error('Contribution summary does not reconcile with daily calendar.');
   const restrictedNote = ' Based on GitHub profile contribution activity.';
   const busiestDate = Array.isArray(meta.busiestDayDates) && meta.busiestDayDates.length ? ` · ${meta.busiestDayDates.join(', ')}` : '';
-  activitySection = `**${meta.totalContributions.toLocaleString('en-US')} contributions** · **${meta.activeDays} active days** · **busiest day ${meta.busiestDayCount}${busiestDate}**\n\n${meta.periodStart} — ${meta.periodEnd} · updated ${meta.generatedAt.slice(0, 10)}.${restrictedNote}\n\n<picture>\n  <source media="(max-width: 480px) and (prefers-color-scheme: dark)" srcset="assets/analytics/contribution-landscape.mobile.dark.svg">\n  <source media="(max-width: 480px) and (prefers-color-scheme: light)" srcset="assets/analytics/contribution-landscape.mobile.light.svg">\n  <source media="(prefers-color-scheme: dark)" srcset="assets/analytics/contribution-landscape.dark.svg">\n  <source media="(prefers-color-scheme: light)" srcset="assets/analytics/contribution-landscape.light.svg">\n  <img alt="${meta.totalContributions} profile-visible contributions across ${meta.activeDays} active days, ${meta.periodStart} through ${meta.periodEnd}. Each isometric daily plot encodes the exact contribution count; cyan intensity indicates its share of the busiest day. The labeled VIRUNA pavilion is decorative and outside the chart." src="assets/analytics/contribution-landscape.dark.svg" width="100%">\n</picture>\n\n`;
+  activitySection = `**${meta.totalContributions.toLocaleString('en-US')} contributions** · **${meta.activeDays} active days** · **busiest day ${meta.busiestDayCount}${busiestDate}**\n\n${meta.periodStart} — ${meta.periodEnd} · updated ${meta.generatedAt.slice(0, 10)}.${restrictedNote}\n\n<picture>\n  <source media="(max-width: 480px) and (prefers-color-scheme: dark)" srcset="assets/analytics/contribution-landscape.mobile.dark.svg">\n  <source media="(max-width: 480px) and (prefers-color-scheme: light)" srcset="assets/analytics/contribution-landscape.mobile.light.svg">\n  <source media="(prefers-color-scheme: dark)" srcset="assets/analytics/contribution-landscape.dark.svg">\n  <source media="(prefers-color-scheme: light)" srcset="assets/analytics/contribution-landscape.light.svg">\n  <img alt="${meta.totalContributions} profile-visible contributions across ${meta.activeDays} active days, ${meta.periodStart} through ${meta.periodEnd}. Each isometric daily plot encodes the exact contribution count; cyan intensity indicates its share of the busiest day. The labeled VIRUNA pavilion is decorative and outside the chart." src="assets/analytics/contribution-landscape.dark.svg" width="1200">\n</picture>\n\n`;
 } catch (error) {
   if (error.code !== 'ENOENT') throw error;
 } finally {
@@ -39,11 +39,12 @@ const readme = `${reviewNotice}\n\n${publicationCandidate}`;
 let candidate = publicationCandidate;
 
 if (activitySection.startsWith('**Statistics are withheld') || activitySection.startsWith('**Contribution statistics are unavailable')) {
-  candidate = candidate.replace(/\n## 03 \/ Contribution landscape\n\n[\s\S]*?\n---\n(?=\n## 04 \/ Engineering capabilities)/, '');
+  candidate = candidate.replace(/\n### 02 \/ CONTRIBUTION CITY\n\n[\s\S]*?\n---\n(?=\n### 03 \/ SELECTED ENGINEERING WORK)/, '');
   candidate = candidate
-    .replace('## 04 / Engineering capabilities', '## 03 / Engineering capabilities')
-    .replace('## 05 / Areas of exploration', '## 04 / Areas of exploration')
-    .replace('## 06 / Connect', '## 05 / Connect');
+    .replace('### 03 / SELECTED ENGINEERING WORK', '### 02 / SELECTED ENGINEERING WORK')
+    .replace('### 04 / ENGINEERING CAPABILITIES', '### 03 / ENGINEERING CAPABILITIES')
+    .replace('### 05 / AREAS OF EXPLORATION', '### 04 / AREAS OF EXPLORATION')
+    .replace('### 06 / CONNECT', '### 05 / CONNECT');
 }
 if (candidate.includes('<!-- ACTIVITY_MODULE -->')) throw new Error('Publication README activity marker was not replaced.');
 candidate = `${candidate.replace(/\n{3,}/g, '\n\n').trim()}\n`;
@@ -55,8 +56,18 @@ if (!publicationMode) {
   await rm(publishAssets, { recursive: true, force: true });
   await mkdir(resolve(publishAssets, 'hero'), { recursive: true });
   await mkdir(resolve(publishAssets, 'projects'), { recursive: true });
+  await mkdir(resolve(publishAssets, 'projects/modules'), { recursive: true });
+  await mkdir(resolve(publishAssets, 'icons'), { recursive: true });
+  await mkdir(resolve(publishAssets, 'brand'), { recursive: true });
   for (const theme of ['dark', 'light']) await copyFile(resolve(root, `assets/hero/system-viruna-${theme}.jpg`), resolve(publishAssets, `hero/system-viruna-${theme}.jpg`));
+  // Preserve the V1 project art in the candidate even though the compact V2 README uses modules.
   for (const file of ['portfolio-concept.svg', 'landslide-concept.svg', 'design-studio-concept.svg']) await copyFile(resolve(root, `assets/projects/${file}`), resolve(publishAssets, `projects/${file}`));
+  for (const name of ['portfolio', 'landslide', 'studio']) for (const theme of ['dark', 'light']) {
+    const file = `${name}.${theme}.svg`;
+    await copyFile(resolve(root, `assets/projects/modules/${file}`), resolve(publishAssets, `projects/modules/${file}`));
+  }
+  for (const file of ['software-systems.svg', 'creative-web.svg', 'robotics-embedded.svg', 'ai-workflows.svg']) await copyFile(resolve(root, `assets/icons/${file}`), resolve(publishAssets, `icons/${file}`));
+  for (const theme of ['dark', 'light']) await copyFile(resolve(root, `assets/brand/viruna-footer.${theme}.svg`), resolve(publishAssets, `brand/viruna-footer.${theme}.svg`));
   await mkdir(resolve(root, 'publish/.github/workflows'), { recursive: true });
   await mkdir(resolve(root, 'publish/scripts'), { recursive: true });
   await mkdir(resolve(root, 'publish/src/renderers'), { recursive: true });
@@ -64,7 +75,9 @@ if (!publicationMode) {
   await copyFile(resolve(root, '.github/workflows/update-profile.yml'), resolve(root, 'publish/.github/workflows/update-profile.yml'));
   await copyFile(resolve(root, 'scripts/fetch-public-activity.mjs'), resolve(root, 'publish/scripts/fetch-public-activity.mjs'));
   await copyFile(resolve(root, 'scripts/generate-readme.mjs'), resolve(root, 'publish/scripts/generate-readme.mjs'));
+  await copyFile(resolve(root, 'scripts/render-profile-art.mjs'), resolve(root, 'publish/scripts/render-profile-art.mjs'));
   await copyFile(resolve(root, 'src/renderers/landscape.mjs'), resolve(root, 'publish/src/renderers/landscape.mjs'));
+  await copyFile(resolve(root, 'src/renderers/profile-art.mjs'), resolve(root, 'publish/src/renderers/profile-art.mjs'));
   await copyFile(resolve(root, 'src/templates/profile-readme.md'), resolve(root, 'publish/src/templates/profile-readme.md'));
 
   // Copy only a verified production calendar. Demo fixtures never enter the candidate.
