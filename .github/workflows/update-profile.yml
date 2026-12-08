@@ -1,0 +1,68 @@
+name: Refresh profile-visible contribution landscape
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: viruna-profile-calendar
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'v-perera/v-perera'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout v7.0.1
+        with:
+          persist-credentials: true
+
+      - name: Check explicit privacy approval
+        id: consent
+        env:
+          ALLOW_PROFILE_VISIBLE_CONTRIBUTION_COUNTS: ${{ vars.ALLOW_PROFILE_VISIBLE_CONTRIBUTION_COUNTS }}
+          ALLOW_ANONYMIZED_RESTRICTED_COUNTS: ${{ vars.ALLOW_ANONYMIZED_RESTRICTED_COUNTS }}
+          PROFILE_CONTRIBUTION_TOKEN: ${{ secrets.PROFILE_CONTRIBUTION_TOKEN }}
+        shell: bash
+        run: |
+          if [[ "$ALLOW_PROFILE_VISIBLE_CONTRIBUTION_COUNTS" == "true" && "$ALLOW_ANONYMIZED_RESTRICTED_COUNTS" == "true" && -n "$PROFILE_CONTRIBUTION_TOKEN" ]]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "Both privacy approvals and the dedicated token are configured."
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "Skipped. This manually triggered workflow remains inactive until both privacy approvals and the dedicated token are configured."
+          fi
+
+      - name: Collect and render the annual profile calendar
+        if: steps.consent.outputs.ready == 'true'
+        env:
+          ALLOW_PROFILE_VISIBLE_CONTRIBUTION_COUNTS: ${{ vars.ALLOW_PROFILE_VISIBLE_CONTRIBUTION_COUNTS }}
+          ALLOW_ANONYMIZED_RESTRICTED_COUNTS: ${{ vars.ALLOW_ANONYMIZED_RESTRICTED_COUNTS }}
+          PROFILE_CONTRIBUTION_TOKEN: ${{ secrets.PROFILE_CONTRIBUTION_TOKEN }}
+          PROFILE_CALENDAR_WORKDIR: ${{ runner.temp }}/viruna-profile-calendar
+        run: node scripts/fetch-public-activity.mjs
+
+      - name: Generate complete profile README
+        if: steps.consent.outputs.ready == 'true'
+        env:
+          PROFILE_PUBLICATION_MODE: 'true'
+          PROFILE_CALENDAR_WORKDIR: ${{ runner.temp }}/viruna-profile-calendar
+        run: node scripts/generate-readme.mjs
+
+      - name: Commit only meaningful changes
+        if: steps.consent.outputs.ready == 'true'
+        shell: bash
+        run: |
+          if git diff --quiet -- README.md assets/analytics/contribution-landscape.dark.svg assets/analytics/contribution-landscape.light.svg assets/analytics/contribution-landscape.mobile.dark.svg assets/analytics/contribution-landscape.mobile.light.svg; then
+            echo "No meaningful profile output changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets/analytics/contribution-landscape.dark.svg assets/analytics/contribution-landscape.light.svg assets/analytics/contribution-landscape.mobile.dark.svg assets/analytics/contribution-landscape.mobile.light.svg
+          git commit -m "chore: refresh profile contribution landscape"
+          git push
