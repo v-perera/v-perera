@@ -1,17 +1,17 @@
 const PALETTES = {
   dark: {
-    bg: '#07111a', field: '#0a1b26', slab: '#122d3a', grid: '#2a5360', edge: '#50d5f4',
-    zero: '#142d38', faces: ['#185363', '#167184', '#138ba0', '#12a7bd', '#4dd7ee'],
-    ink: '#e7edf5', muted: '#98adbc', shadow: '#02070b', tower: '#183948', window: '#74e6f5',
+    bg: '#07111a', field: '#0a1b26', slab: '#122d3a', grid: '#397487', edge: '#50d5f4',
+    zero: '#132f3a', base: '#0d222c', faces: ['#185363', '#167184', '#138ba0', '#12a7bd', '#4dd7ee'],
+    ink: '#e7edf5', muted: '#bed0db', shadow: '#02070b', tower: '#183948', window: '#74e6f5',
   },
   light: {
-    bg: '#f3f6f5', field: '#e8efee', slab: '#d7e2e1', grid: '#9bb6b6', edge: '#087c8d',
-    zero: '#bdccca', faces: ['#79aeb1', '#55999e', '#338a92', '#167a84', '#086574'],
-    ink: '#152c39', muted: '#4f6874', shadow: '#8da4a3', tower: '#c6dbd9', window: '#087c8d',
+    bg: '#f3f6f5', field: '#e8efee', slab: '#d7e2e1', grid: '#77999b', edge: '#087c8d',
+    zero: '#aebfbd', base: '#d3e0df', faces: ['#79aeb1', '#55999e', '#338a92', '#167a84', '#086574'],
+    ink: '#152c39', muted: '#3c5864', shadow: '#8da4a3', tower: '#c6dbd9', window: '#087c8d',
   },
 };
 
-const ISO = Object.freeze({ weekX: 18, weekY: -5.2, dayX: 8.4, dayY: 6.8, plotW: 13.2, plotD: 6.4 });
+const ISO = Object.freeze({ weekX: 16, weekY: -3.9, dayX: 7, dayY: 5.4, plotW: 11.6, plotD: 5.3 });
 const DAY_MS = 86_400_000;
 const dateAt = value => new Date(`${value}T00:00:00.000Z`);
 const dayString = date => date.toISOString().slice(0, 10);
@@ -68,18 +68,24 @@ const project = (week, weekday, p, origin) => {
 function isoPlot(x, y, count, peak, palette, day, geometry = ISO, maxHeight = 74) {
   const { plotW: w, plotD: d } = geometry;
   const h = peak ? count / peak * maxHeight : 0;
-  const bl = [x, y], br = [x + w, y + ISO.weekY * .42], fr = [br[0] + d, br[1] + d], fl = [x + d, y + d];
+  const bl = [x, y], br = [x + w, y + geometry.weekY * .42], fr = [br[0] + d, br[1] + d], fl = [x + d, y + d];
   const tl = [bl[0], bl[1] - h], tr = [br[0], br[1] - h], tf = [fr[0], fr[1] - h], tfl = [fl[0], fl[1] - h];
   const shadeIndex = peak === 0 || count === 0 ? -1 : Math.min(4, Math.ceil(count / peak * 5) - 1);
   const top = shadeIndex < 0 ? palette.zero : palette.faces[shadeIndex];
   const left = shadeIndex < 0 ? palette.zero : palette.faces[Math.max(0, shadeIndex - 1)];
   const right = shadeIndex < 0 ? palette.zero : palette.faces[shadeIndex];
-  const date = esc(day.date), label = `${date}: ${day.count} ${day.count === 1 ? 'contribution' : 'contributions'}`;
-  const sideL = h ? `<polygon points="${pts([bl, br, tr, tl])}" fill="${left}"/>` : '';
-  const sideR = h ? `<polygon points="${pts([br, fr, tf, tr])}" fill="${right}"/>` : '';
-  const roof = `<polygon points="${pts([tl, tr, tf, tfl])}" fill="${top}" stroke="${count ? palette.edge : palette.grid}" stroke-opacity="${count ? '.54' : '.42'}" stroke-width=".6"/>`;
-  const window = h > 16 ? `<path d="M${(bl[0] + 3).toFixed(2)} ${(bl[1] - Math.min(h - 3, 13)).toFixed(2)}l3 1.2m2.3-.4l2.2 1" fill="none" stroke="${palette.window}" stroke-opacity=".76" stroke-width=".8"/>` : '';
-  return `<g role="img" aria-label="${esc(label)}"><title>${esc(label)}</title>${sideL}${sideR}${roof}${window}</g>`;
+  const date = esc(day.date), label = `${date}: ${day.count}`;
+  // Each date stays at its exact linear height. The inset footprint and split
+  // faces add depth without introducing an unlabelled decorative data mark.
+  const footprint = `<polygon points="${pts([bl, br, fr, fl])}" fill="${count ? palette.base : palette.zero}" stroke="${count ? palette.grid : palette.grid}" stroke-opacity="${count ? '.72' : '.5'}" stroke-width=".55"/>`;
+  const shadow = h > 0 ? `<polygon points="${pts([[bl[0] + 2.4, bl[1] + 2.5], [br[0] + 2.4, br[1] + 2.5], [fr[0] + 2.4, fr[1] + 2.5], [fl[0] + 2.4, fl[1] + 2.5]])}" fill="${palette.shadow}" fill-opacity=".58"/>` : '';
+  const sideL = h ? `<polygon points="${pts([bl, br, tr, tl])}" fill="${left}" stroke="${palette.shadow}" stroke-opacity=".4" stroke-width=".35"/>` : '';
+  const sideR = h ? `<polygon points="${pts([br, fr, tf, tr])}" fill="${right}" stroke="${palette.shadow}" stroke-opacity=".34" stroke-width=".35"/>` : '';
+  const roof = `<polygon points="${pts([tl, tr, tf, tfl])}" fill="${top}" stroke="${count ? palette.edge : palette.grid}" stroke-opacity="${count ? '.9' : '.7'}" stroke-width="${count ? '.75' : '.6'}"/>`;
+  const roofLight = count ? `<path d="M${tl[0].toFixed(2)} ${tl[1].toFixed(2)}L${tr[0].toFixed(2)} ${tr[1].toFixed(2)}L${tf[0].toFixed(2)} ${tf[1].toFixed(2)}" fill="none" stroke="${palette.window}" stroke-opacity=".46" stroke-width=".65"/>` : '';
+  const windowRows = h > 18 ? [.28, .56, .82].map(r => `<path d="M${(bl[0] + 2.2).toFixed(2)} ${(bl[1] - h * r).toFixed(2)}l2.1 .8m2.1-.2l1.8 .7" fill="none" stroke="${palette.window}" stroke-opacity="${r > .75 ? '.54' : '.76'}" stroke-width=".75"/>`).join('') : '';
+  const edgeLight = h > 10 ? `<path d="M${tl[0].toFixed(2)} ${tl[1].toFixed(2)}L${bl[0].toFixed(2)} ${bl[1].toFixed(2)}M${tr[0].toFixed(2)} ${tr[1].toFixed(2)}L${br[0].toFixed(2)} ${br[1].toFixed(2)}" fill="none" stroke="${palette.window}" stroke-opacity=".34" stroke-width=".55"/>` : '';
+  return `<g role="img" aria-label="${esc(label)}">${shadow}${footprint}${sideL}${sideR}${roof}${roofLight}${edgeLight}${windowRows}</g>`;
 }
 
 function makeSignatureTower(palette, x, y) {
@@ -104,7 +110,7 @@ function monthLabels(days, origin, palette) {
     const label = date.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' }).toUpperCase();
     const year = date.getUTCFullYear();
     const yearMark = previousYear === undefined || year !== previousYear ? `<tspan class="year"> '${String(year).slice(-2)}</tspan>` : '';
-    output.push(`<text x="${(x + 4).toFixed(1)}" y="${(y + 32).toFixed(1)}" class="month">${label}${yearMark}</text>`);
+    output.push(`<text x="${(x + 3).toFixed(1)}" y="${(y + 23).toFixed(1)}" class="month">${label}${yearMark}</text>`);
     previousYear = year;
   }
   return output.join('');
@@ -120,7 +126,7 @@ function dateLayout(days, origin) {
 }
 
 function renderMobileLandscape(data, demo, theme, palette) {
-  const stats = summarizeDays(data.days), geometry = { weekX: 17, weekY: -3.3, dayX: 5.7, dayY: 5.4, plotW: 11.8, plotD: 5 };
+  const stats = summarizeDays(data.days), step = 148, geometry = { weekX: 17, weekY: -3, dayX: 5.7, dayY: 5.1, plotW: 11.8, plotD: 4.6 };
   const sections = [];
   const quarterGroups = new Map();
   for (const day of data.days) {
@@ -131,7 +137,7 @@ function renderMobileLandscape(data, demo, theme, palette) {
   }
   for (const [sectionIndex, group] of [...quarterGroups.values()].entries()) {
     const quarterDays = group.days;
-    const first = dateAt(quarterDays[0].date), offset = first.getUTCDay(), origin = { x: 64, y: 200 + sectionIndex * 180, geometry };
+    const first = dateAt(quarterDays[0].date), offset = first.getUTCDay(), origin = { x: 64, y: 150 + sectionIndex * step, geometry };
     const placed = quarterDays.map((day, index) => {
       const position = offset + index, weekday = position % 7, week = Math.floor(position / 7);
       const [x, y] = project(week, weekday, null, origin);
@@ -148,19 +154,19 @@ function renderMobileLandscape(data, demo, theme, palette) {
       seenMonths.add(month);
       const position = offset + index, week = Math.floor(position / 7), weekday = position % 7, [x, y] = project(week, weekday, null, origin);
       const name = dateAt(quarterDays[index].date).toLocaleString('en-US', { month: 'short', timeZone: 'UTC' }).toUpperCase();
-      months.push(`<text x="${(x + 2).toFixed(1)}" y="${274 + sectionIndex * 180}" class="mobile-month">${name}</text>`);
+      months.push(`<text x="${(x + 2).toFixed(1)}" y="${173 + sectionIndex * step}" class="mobile-month">${name}</text>`);
     }
     const monthRange = [
       first.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' }).toUpperCase(),
       dateAt(quarterDays.at(-1).date).toLocaleString('en-US', { month: 'short', timeZone: 'UTC' }).toUpperCase(),
     ];
     const rangeLabel = monthRange[0] === monthRange[1] ? monthRange[0] : `${monthRange[0]} — ${monthRange[1]}`;
-    sections.push(`<g aria-label="Quarter ${group.quarter} ${group.year}, ${rangeLabel}"><text x="48" y="${130 + sectionIndex * 180}" class="quarter">Q${group.quarter} ${group.year} <tspan>${rangeLabel}</tspan></text>${base}${plots}${months.join('')}</g>`);
+    sections.push(`<g aria-label="Quarter ${group.quarter} ${group.year}, ${rangeLabel}"><text x="48" y="${120 + sectionIndex * step}" class="quarter">Q${group.quarter} ${group.year} <tspan>${rangeLabel}</tspan></text>${base}${plots}${months.join('')}</g>`);
   }
   const title = demo ? 'ILLUSTRATIVE DATA · NOT ACCOUNT ACTIVITY' : 'VIRUNA/ CONTRIBUTION CITY';
   const visibility = demo ? 'SYNTHETIC CALENDAR-SHAPED FIXTURE' : 'BASED ON GITHUB PROFILE CONTRIBUTION ACTIVITY';
   const busiestDate = stats.busiestDayDates[0] ? dateAt(stats.busiestDayDates[0]).toLocaleString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).toUpperCase() : 'NO ACTIVITY';
-  const legendY = 180 * quarterGroups.size + 150;
+  const legendY = step * quarterGroups.size + 36;
   const height = legendY + 50;
   const legend = [0, 1, 2, 3, 4, 5].map((index) => {
     const x = 38 + index * 64;
@@ -176,7 +182,7 @@ function renderMobileLandscape(data, demo, theme, palette) {
  ${sections.join('')}
  <text x="48" y="${legendY}" class="mobile-legend-heading">DAILY HEIGHT / SHARE OF BUSIEST DAY</text>${legend}
  <text x="48" y="${legendY + 42}" class="mobile-foot">${demo ? 'ILLUSTRATIVE FIXTURE ONLY · NOT ACCOUNT ACTIVITY' : `UPDATED ${esc(data.generatedAt.slice(0, 10))} · EXACT COUNTS ARE ALSO PROVIDED AS TEXT`}</text>
- <style>.mobile-title{font:750 14px 'Segoe UI',sans-serif;letter-spacing:1.4px;fill:${palette.edge}}.mobile-sub{font:600 11px 'Segoe UI',sans-serif;fill:${palette.muted}}.mobile-stat{font:750 22px 'Segoe UI',sans-serif;fill:${palette.ink}}.mobile-label{font:700 9px 'Segoe UI',sans-serif;letter-spacing:.5px;fill:${palette.muted}}.quarter{font:750 11px 'Segoe UI',sans-serif;letter-spacing:1px;fill:${palette.edge}}.quarter tspan{fill:${palette.ink};font-weight:600}.mobile-month{font:750 9px 'Segoe UI',sans-serif;letter-spacing:.5px;fill:${palette.ink}}.mobile-legend-heading{font:750 10px 'Segoe UI',sans-serif;letter-spacing:.5px;fill:${palette.muted}}.legend-small{font:600 9px 'Segoe UI',sans-serif;fill:${palette.muted}}.mobile-foot{font:650 8px 'Segoe UI',sans-serif;letter-spacing:.4px;fill:${palette.muted}}</style>
+ <style>.mobile-title{font:750 14px 'Segoe UI',sans-serif;letter-spacing:1.4px;fill:${palette.edge}}.mobile-sub{font:600 11px 'Segoe UI',sans-serif;fill:${palette.muted}}.mobile-stat{font:750 22px 'Segoe UI',sans-serif;fill:${palette.ink}}.mobile-label{font:700 9px 'Segoe UI',sans-serif;letter-spacing:.5px;fill:${palette.muted}}.quarter{font:750 12px 'Segoe UI',sans-serif;letter-spacing:.8px;fill:${palette.edge};stroke:${palette.bg};stroke-width:2px;paint-order:stroke fill}.quarter tspan{fill:${palette.ink};font-weight:650}.mobile-month{font:800 12px 'Segoe UI',sans-serif;letter-spacing:.5px;fill:${palette.ink};stroke:${palette.bg};stroke-width:2.5px;paint-order:stroke fill}.mobile-legend-heading{font:750 10px 'Segoe UI',sans-serif;letter-spacing:.5px;fill:${palette.muted}}.legend-small{font:650 10px 'Segoe UI',sans-serif;fill:${palette.ink}}.mobile-foot{font:650 8px 'Segoe UI',sans-serif;letter-spacing:.4px;fill:${palette.muted}}</style>
 </svg>`;
 }
 
@@ -185,8 +191,8 @@ export function renderLandscape(data, { demo = false, theme = 'dark', mobile = f
   const palette = PALETTES[theme];
   if (!palette) throw new Error('Theme must be dark or light.');
   if (mobile) return renderMobileLandscape(data, demo, theme, palette);
-  const width = 1360, height = 586;
-  const origin = { x: 250, y: 391 };
+  const width = 1200, height = 440;
+  const origin = { x: 172, y: 286 };
   const positioned = dateLayout(data.days, origin);
   const maxWeek = Math.max(...positioned.map(entry => entry.week));
   const periodEnd = data.periodEnd;
@@ -204,28 +210,27 @@ export function renderLandscape(data, { demo = false, theme = 'dark', mobile = f
   const baseA = project(0, 0, null, origin), baseB = project(maxWeek + 1, 0, null, origin), baseC = project(maxWeek + 1, 7, null, origin), baseD = project(0, 7, null, origin);
   const base = `<polygon points="${pts([baseA, baseB, baseC, baseD])}" fill="${palette.slab}" stroke="${palette.grid}" stroke-width="1"/><polygon points="${pts([baseD, baseC, [baseC[0], baseC[1] + 12], [baseD[0], baseD[1] + 12]])}" fill="${palette.field}"/><path d="M${baseA[0]} ${baseA[1]}L${baseB[0]} ${baseB[1]}" stroke="${palette.edge}" stroke-opacity=".62" stroke-width="1.2"/>`;
   const bins = [0, 1, 2, 3, 4, 5].map(index => {
-    const x = 558 + index * 122, label = index === 0 ? '0' : `${(index - 1) * 20 + 1}–${index * 20}%`;
-    return `<g><rect x="${x}" y="514" width="18" height="14" rx="1.5" fill="${index === 0 ? palette.zero : palette.faces[index - 1]}" stroke="${palette.grid}" stroke-width=".5"/><text x="${x + 23}" y="526" class="legend-item">${label}</text></g>`;
+    const x = 602 + index * 96, label = index === 0 ? '0' : `${(index - 1) * 20 + 1}–${index * 20}%`;
+    return `<g><rect x="${x}" y="373" width="14" height="12" rx="1.5" fill="${index === 0 ? palette.zero : palette.faces[index - 1]}" stroke="${palette.grid}" stroke-width=".5"/><text x="${x + 19}" y="383" class="legend-item">${label}</text></g>`;
   }).join('');
   const title = demo ? 'ILLUSTRATIVE DATA · NOT ACCOUNT ACTIVITY' : 'GITHUB PROFILE-VISIBLE CONTRIBUTIONS';
   const visibility = demo ? 'SYNTHETIC CALENDAR-SHAPED FIXTURE' : 'BASED ON GITHUB PROFILE CONTRIBUTION ACTIVITY';
   const freshness = demo ? `DEMONSTRATION ONLY · FIXTURE ${esc(data.generatedAt.slice(0, 10))}` : `UPDATED ${esc(data.generatedAt.slice(0, 10))}`;
-  const descriptions = `${visibility}. ${stats.totalContributions} contributions across ${stats.activeDays} active days from ${data.periodStart} through ${periodEnd}. Busiest day ${stats.busiestDayCount} on ${peakDate}. Each date is one chronological plot; building height is linearly proportional to its exact daily count relative to the busiest day. Cyan scale shows share of peak. Decorative VIRUNA pavilion is outside the plot and is not activity data.`;
+  const descriptions = `${visibility}. ${stats.totalContributions} contributions across ${stats.activeDays} active days from ${data.periodStart} through ${periodEnd}. Busiest day ${stats.busiestDayCount} on ${peakDate}. Each labeled date is one chronological contribution plot; its accessible label gives the exact daily contribution count and the building height is linearly proportional to that count relative to the busiest day. Cyan scale shows share of peak. Decorative VIRUNA pavilion is outside the plot and is not activity data.`;
   const legend = bins;
-  const pavilion = makeSignatureTower(palette, 126, 382);
+  const pavilion = makeSignatureTower(palette, 88, 305);
   return `<?xml version="1.0" encoding="UTF-8"?>
- <svg xmlns="http://www.w3.org/2000/svg" width="1360" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="chart-title chart-desc" data-theme="${theme}" data-layout="desktop">
+ <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="chart-title chart-desc" data-theme="${theme}" data-layout="desktop">
  <title id="chart-title">${esc(title)}</title><desc id="chart-desc">${esc(descriptions)}</desc>
  <defs><linearGradient id="field" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${palette.bg}"/><stop offset="1" stop-color="${palette.field}"/></linearGradient><radialGradient id="mist"><stop stop-color="${palette.edge}" stop-opacity=".12"/><stop offset="1" stop-color="${palette.bg}" stop-opacity="0"/></radialGradient><filter id="shadow" x="-20%" y="-20%" width="150%" height="160%"><feGaussianBlur stdDeviation="11"/></filter></defs>
  <rect width="${width}" height="${height}" fill="url(#field)"/><ellipse cx="765" cy="390" rx="670" ry="210" fill="url(#mist)"/>
- <g fill="none" stroke="${palette.grid}" stroke-width=".8" opacity=".1"><path d="M0 86H${width}M0 99H${width}M82 0V${height}M1279 0V${height}"/><path d="M0 86l1360-190M0 99l1360-190" stroke-dasharray="2 8"/></g>
- <text x="48" y="49" class="eyebrow">${esc(title)}</text><text x="48" y="75" class="subtitle">${esc(visibility)} <tspan class="separator">/</tspan> ${esc(data.periodStart)} — ${esc(periodEnd)}</text>
- <g class="stats"><text x="48" y="139" class="stat-value">${stats.totalContributions.toLocaleString('en-US')}</text><text x="48" y="159" class="stat-label">CONTRIBUTIONS</text><text x="234" y="139" class="stat-value">${stats.activeDays}</text><text x="234" y="159" class="stat-label">ACTIVE DAYS</text><text x="390" y="139" class="stat-value">${stats.busiestDayCount}</text><text x="390" y="159" class="stat-label">BUSIEST DAY${stats.busiestDayDates.length ? ` · ${esc(stats.busiestDayDates[0])}` : ''}</text></g>
- <ellipse cx="751" cy="417" rx="558" ry="31" fill="${palette.shadow}" opacity=".25" filter="url(#shadow)"/>
+ <g fill="none" stroke="${palette.grid}" stroke-width=".8" opacity=".1"><path d="M0 86H${width}M0 99H${width}M82 0V${height}M1118 0V${height}"/><path d="M0 86l1200-190M0 99l1200-190" stroke-dasharray="2 8"/></g>
+ <text x="34" y="34" class="eyebrow">${esc(title)}</text><text x="34" y="57" class="subtitle">${esc(visibility)} <tspan class="separator">/</tspan> ${esc(data.periodStart)} — ${esc(periodEnd)}</text>
+ <ellipse cx="710" cy="303" rx="505" ry="21" fill="${palette.shadow}" opacity=".25" filter="url(#shadow)"/>
  ${base}<g fill="none" stroke="${palette.grid}" stroke-width=".55" opacity=".43">${weekLines}${weekdayLines}</g>
  <g>${cells}</g>${pavilion}<g class="months">${monthLabels(data.days, origin, palette)}</g>
-  <text x="48" y="526" class="legend-title">HEIGHT = CONTRIBUTION COUNT</text><text x="300" y="526" class="legend-title">COLOR = SHARE OF PEAK</text>${legend}
-  <path d="M48 550H1312" stroke="${palette.grid}" stroke-width=".8"/><text x="48" y="572" class="footnote">${esc(freshness)} · SIGNATURE PAVILION IS DECORATIVE, OUTSIDE THE DATA PLOTS</text>
-  <style>.eyebrow{font:750 13px 'Segoe UI',sans-serif;letter-spacing:2px;fill:${palette.edge}}.subtitle{font:600 15px 'Segoe UI',sans-serif;letter-spacing:.2px;fill:${palette.ink}}.separator{fill:${palette.edge}}.stat-value{font:750 26px 'Segoe UI',sans-serif;fill:${palette.ink}}.stat-label{font:700 10px 'Segoe UI',sans-serif;letter-spacing:1.1px;fill:${palette.muted}}.months{font:750 13px 'Segoe UI',sans-serif;letter-spacing:.5px;fill:${palette.ink}}.year{font:600 10px 'Segoe UI',sans-serif;fill:${palette.muted}}.legend-title{font:750 11px 'Segoe UI',sans-serif;letter-spacing:.35px;fill:${palette.muted}}.legend-item{font:600 11px 'Segoe UI',sans-serif;fill:${palette.muted}}.footnote{font:650 9px 'Segoe UI',sans-serif;letter-spacing:.8px;fill:${palette.muted}}</style>
+  <text x="34" y="383" class="legend-title">HEIGHT = DAILY CONTRIBUTIONS</text><text x="336" y="383" class="legend-title">COLOR = SHARE OF BUSIEST DAY</text>${legend}
+  <path d="M34 404H1166" stroke="${palette.grid}" stroke-width=".8"/><text x="34" y="425" class="footnote">${esc(freshness)} · SIGNATURE PAVILION IS DECORATIVE, OUTSIDE THE DATA PLOTS</text>
+  <style>.eyebrow{font:750 13px 'Segoe UI',sans-serif;letter-spacing:2px;fill:${palette.edge}}.subtitle{font:600 15px 'Segoe UI',sans-serif;letter-spacing:.2px;fill:${palette.ink}}.separator{fill:${palette.edge}}.stat-value{font:750 26px 'Segoe UI',sans-serif;fill:${palette.ink}}.stat-label{font:700 10px 'Segoe UI',sans-serif;letter-spacing:1.1px;fill:${palette.muted}}.months{font:800 15px 'Segoe UI',sans-serif;letter-spacing:.3px;fill:${palette.ink};stroke:${palette.bg};stroke-width:3px;paint-order:stroke fill}.year{font:700 11px 'Segoe UI',sans-serif;fill:${palette.ink}}.legend-title{font:800 12px 'Segoe UI',sans-serif;letter-spacing:.25px;fill:${palette.ink}}.legend-item{font:700 13px 'Segoe UI',sans-serif;fill:${palette.ink}}.footnote{font:650 9px 'Segoe UI',sans-serif;letter-spacing:.8px;fill:${palette.muted}}</style>
 </svg>`;
 }
